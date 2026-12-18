@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>B90 | The Fifth Element City</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090b10;color:white;font:14px Arial,sans-serif;overflow:hidden}canvas,#load{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:1px solid #fff4;background:#0b101bd4;padding:10px 14px;border-radius:5px}button:hover,a:hover,.on{background:#ffcb35;color:black}nav,footer{position:fixed;left:3vw;right:3vw;display:flex;align-items:center;gap:8px;text-shadow:0 2px 6px black}nav{top:3vh}footer{bottom:4vh;pointer-events:none}strong{margin-right:auto;letter-spacing:2px}b,small{color:#ffcb35;font-weight:bold}small{letter-spacing:2px}output{font:bold 26px monospace}footer div{padding:8px 16px;border-left:3px solid #ffcb35;background:linear-gradient(90deg,#070a10d9,#070a1040)}#hint{margin:auto;background:#090c11bb;padding:10px;border-radius:4px}
+#load{display:grid;place-content:center;text-align:center;z-index:3;background:linear-gradient(#0508119c,#050811ef),url(../media/03.png) center/cover}#load div{font:bold 18px monospace;margin:20px}dialog{background:#0a0f17f5;color:white;border:1px solid #ffffff42;padding:30px;width:min(460px,94vw);border-radius:10px;line-height:1.7}dialog::backdrop{background:#0008}h2{margin:0}#keys{white-space:pre-line}#touch{display:none}#touch div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#touch button{padding:12px;font-weight:bold}
+@media(pointer:coarse),(max-width:700px){#touch{display:flex;position:fixed;bottom:3vh;left:3vw;right:3vw;justify-content:space-between}#hint,strong{display:none}nav>a{margin-right:auto}nav button,nav a{padding:8px}footer{bottom:auto;top:calc(3vh + 44px);gap:0}footer div{padding:4px}output{font-size:16px}small{font-size:10px}}
+[hidden]{display:none!important}
+</style>
+<div id="load"><small>NEW YORK CITY &nbsp; / &nbsp; B90</small><div id="progress">LOADING…</div><a href="../">← The Fifth Element City</a></div>
+<nav><a href="../">← CITY</a><strong><b>▦ B90</b> &nbsp; NYC &nbsp; / &nbsp; 27</strong><button id="light">☀</button><button id="reset">↺</button><button id="audio">♫</button><button id="help">F1 · HELP</button></nav>
+<footer><div><output id="speed">0</output> <small>KM/H</small></div><span id="hint"></span><div><output id="alt">300</output> <small>M ALT</small></div></footer>
+<div id="touch"><div><button data-k="a">↶</button><button data-k="w">▲</button><button data-k="d">↷</button><button data-k="s" style="grid-column:2">▼</button></div><div><button data-k="q">−</button><button data-k="e">＋</button><button data-k="shift">BOOST</button><button data-k=" " style="grid-column:2/4">BRAKE</button></div></div>
+<dialog><small>27 &nbsp; / &nbsp; WEB EDITION</small><h2>B90 · Flight Manual</h2><p id="keys"></p><button id="resume" class="on"></button> <a id="leave" href="../"></a></dialog>
+<script type="module" src="./flight.js"></script></html>

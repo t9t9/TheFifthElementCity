@@ -1,5 +1,7 @@
 # TheFifthElementCity
 
+[**▶ Play 하기 · Play in your browser**](https://t9t9.github.io/TheFifthElementCity/play/) · WebGL 2 경량판 / Lightweight web edition
+
 [▶ 트레일러와 갤러리 · Watch the trailer and browse screenshots](https://t9t9.github.io/TheFifthElementCity/)
 
 **23세기 뉴욕의 공중택시 시뮬레이터 · A flying taxi simulator set in 23rd-century New York**
