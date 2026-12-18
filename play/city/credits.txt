@@ -1,0 +1,12 @@
+TheFifthElementCity — Web edition
+
+The facade fixtures, office scenes and their baked lighting come from the
+Windows project. The brick, limestone and advertising textures were created
+with OpenAI image generation for this project.
+
+The following textures from Poly Haven were resized and encoded as WebP
+under CC0 1.0 (https://polyhaven.com/license).
+
+Concrete normal map          https://polyhaven.com/a/concrete
+Rusty Metal diffuse map      https://polyhaven.com/a/rusty_metal
+
