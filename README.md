@@ -1,5 +1,7 @@
 # TheFifthElementCity
 
+[▶ 트레일러와 갤러리 · Watch the trailer and browse screenshots](https://t9t9.github.io/TheFifthElementCity/)
+
 **23세기 뉴욕의 공중택시 시뮬레이터 · A flying taxi simulator set in 23rd-century New York**
 
 [**Windows 64비트 다운로드 · Download**](https://github.com/t9t9/TheFifthElementCity/releases/download/v1.0.0/TheFifthElementCity-Win64.zip) · [FHD Trailer · 02:08](https://github.com/t9t9/TheFifthElementCity/releases/download/v1.0.0/TheFifthElementCity-Trailer-FHD.mp4) · [Full GIF](https://github.com/t9t9/TheFifthElementCity/releases/download/v1.0.0/TheFifthElementCity-Trailer.gif)
