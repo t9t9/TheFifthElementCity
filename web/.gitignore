@@ -1,0 +1,4 @@
+node_modules/
+qa/
+game.test.js
+__pycache__/

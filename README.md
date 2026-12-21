@@ -1,6 +1,6 @@
 # TheFifthElementCity
 
-[**▶ Play 하기 · Play in your browser**](https://t9t9.github.io/TheFifthElementCity/play/) · WebGL 2 경량판 / Lightweight web edition
+[**▶ Play 하기 · Play in your browser**](https://t9t9.github.io/TheFifthElementCity/play/) · [웹 소스와 빌드 방법 · Web source and build instructions](web/)
 
 [▶ 트레일러와 갤러리 · Watch the trailer and browse screenshots](https://t9t9.github.io/TheFifthElementCity/)
 
@@ -11,6 +11,20 @@
 <a href="https://github.com/t9t9/TheFifthElementCity/releases/download/v1.0.0/TheFifthElementCity-Trailer-FHD.mp4"><img src="media/flight.gif" width="800" height="450" alt="Between the Towers — B90 flight highlights"></a>
 
 [한국어](#한국어) · [English](#english) · [스크린샷 12장 · Screenshots](#screenshots)
+
+## 웹 버전 · Web edition
+
+<a href="https://t9t9.github.io/TheFifthElementCity/play/"><img src="media/web/flight.gif" width="800" height="450" alt="B90 web flight from the avenue to the rooftops"></a>
+
+[20초 FHD 비행 영상 · 20-second FHD flight](media/web/flight.mp4) · [웹 스크린샷 12장 · Web screenshots](#web-gallery)
+
+상공 300m에서 노란 B90으로 출발하세요. 창가에 비친 택시를 보려면 우클릭으로 시점을 돌리고, E와 Shift를 함께 눌러 지붕 위까지 올라가세요. T로 낮과 밤을 바꿀 수 있습니다. 상단 **AUTO** 메뉴에서 품질을 고정하거나 자동으로 되돌릴 수 있습니다.
+
+Start 300 m above New York. Right-drag to catch the B90’s reflection in an office window, then hold E and Shift to climb above the rooftops. Press T to switch between day and night. Open **AUTO** to choose a graphics preset or return to adaptive quality.
+
+WebGL 2로 화면을 그리며, 지원 기기에서는 WebGPU로 도시의 간접광을 계산합니다. 외벽은 비행 경로를 따라 구역별로 불러옵니다. 기기 성능에 따라 그림자, 반사, 안개와 블룸을 조절합니다.
+
+WebGL 2 draws the scene. WebGPU computes indirect lighting when available, with a CPU fallback. Facade details stream in as you fly. The renderer adjusts shadows, reflections, fog and bloom to suit your device.
 
 ## 한국어
 
@@ -32,7 +46,7 @@
 
 ### 실행과 조작
 
-Windows 64비트와 Vulkan 지원 그래픽 카드가 필요합니다. ZIP을 모두 풀고 폴더 안의 `TheFifthElementCity.exe`를 실행하세요. RTX 기능을 사용할 수 없다면 `TheFifthElementCity-Standard.exe`를 선택하세요.
+Windows판은 Windows 64비트와 Vulkan 지원 그래픽 카드가 필요합니다. ZIP을 모두 풀고 폴더 안의 `TheFifthElementCity.exe`를 실행하세요. RTX 기능을 사용할 수 없다면 `TheFifthElementCity-Standard.exe`를 선택하세요.
 
 **WASD** 비행 · **E / Q** 상승과 하강 · **Shift** 기수 방향으로 부스트 · **Space** 제동 · **우클릭 드래그** 카메라 회전 · **휠** 확대와 축소 · **F1** 도움말
 
@@ -58,13 +72,13 @@ TheFifthElementCity is an unofficial 3D free-flight project inspired by the futu
 
 ### Launch and controls
 
-Requires 64-bit Windows and a Vulkan-capable GPU. Extract the entire ZIP and run `TheFifthElementCity.exe`. For systems without RTX support, use `TheFifthElementCity-Standard.exe`.
+The desktop edition requires 64-bit Windows and a Vulkan-capable GPU. Extract the entire ZIP and run `TheFifthElementCity.exe`. For systems without RTX support, use `TheFifthElementCity-Standard.exe`.
 
 **WASD** Fly · **E / Q** Climb and descend · **Shift** Boost along the nose · **Space** Brake · **Right drag** Orbit · **Wheel** Zoom · **F1** Help
 
 ## Screenshots
 
-1920 × 1080 · 실제 게임 화면 · In-game captures
+1920 × 1080 · Windows
 
 
 | 300m 출발 · Downtown | B90 택시 · Cab 27 |
@@ -90,3 +104,33 @@ Requires 64-bit Windows and a Vulkan-capable GPU. Extract the entire ZIP and run
 | 시계탑 · Clock tower | 해질녘 · Dusk |
 |---|---|
 | [![시계탑 · Clock tower](media/11.png)](media/11.png) | [![해질녘 · Dusk](media/12.png)](media/12.png) |
+
+<a id="web-gallery"></a>
+
+## 웹 플레이 화면 · Web screenshots
+
+1920 × 1080 · Chrome · ULTRA
+
+| 야간 출발 · Night shift | 순찰차 · Patrol |
+|---|---|
+| [![야간 출발 · Night shift](media/web/01.png)](media/web/01.png) | [![순찰차 · Patrol](media/web/02.png)](media/web/02.png) |
+
+| 부스트 · Boost | 외벽 · Facades |
+|---|---|
+| [![부스트 · Boost](media/web/03.png)](media/web/03.png) | [![외벽 · Facades](media/web/04.png)](media/web/04.png) |
+
+| 정면 · Front view | 아침 · Daylight |
+|---|---|
+| [![정면 · Front view](media/web/05.png)](media/web/05.png) | [![아침 · Daylight](media/web/06.png)](media/web/06.png) |
+
+| 공중교 · Skybridge | 상승 · Climb |
+|---|---|
+| [![공중교 · Skybridge](media/web/07.png)](media/web/07.png) | [![상승 · Climb](media/web/08.png)](media/web/08.png) |
+
+| 빌딩 사이 · Above the avenue | 지붕 위 · Rooftops |
+|---|---|
+| [![빌딩 사이 · Above the avenue](media/web/09.png)](media/web/09.png) | [![지붕 위 · Rooftops](media/web/10.png)](media/web/10.png) |
+
+| 야경 · Skyline | 원경 · Wide view |
+|---|---|
+| [![야경 · Skyline](media/web/11.png)](media/web/11.png) | [![원경 · Wide view](media/web/12.png)](media/web/12.png) |

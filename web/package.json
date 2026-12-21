@@ -1,0 +1,17 @@
+{
+  "name": "the-fifth-element-city-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bundle.mjs release",
+    "test": "node --test engine/engine.test.mjs engine/stream-lod.test.mjs pages.test.mjs",
+    "bench": "node bundle.mjs && node check.mjs run AUTO bench"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}
