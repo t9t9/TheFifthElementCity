@@ -2,7 +2,7 @@ import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {graphics} from './graphics.js'
 import {createCity} from './city.js'
-const $=s=>document.querySelector(s), en=(()=>{try{return localStorage.getItem('language')==='en'}catch{return false}})(), tr=(a,b)=>en?b:a
+const $=s=>document.querySelector(s)
 const V=T.Vector3, PI=Math.PI, {sin,cos,abs,round,min,max,floor}=Math, clamp=T.MathUtils.clamp, damp=T.MathUtils.damp
 const scene=new T.Scene(), cam=new T.PerspectiveCamera(58,1,.13,3100), cab=new T.Group(), pos=cab.position, dialog=$('dialog')
 let engine,renderer,night=true,seed=5344,rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
@@ -13,6 +13,11 @@ rim.position.set(.42,.74,.28);scene.add(rim)
 scene.add(sun,sky,cab)
 scene.fog=new T.FogExp2(0x8392a5,.00155)
 scene.background=scene.fog.color
+const title=$('#titleScreen'),launch=$('#launch')
+$('#launch span').textContent='Start flight'
+$('#manual span').textContent='Controls'
+$('#hangar').textContent='Main menu'
+$('#graphics').ariaLabel='Graphics settings'
 function lighting(){
  rim.intensity=night?.54:.61
  scene.fog.color.set(night?0x364965:0x8597b7)
@@ -20,6 +25,9 @@ function lighting(){
  sun.color.set(night?0xa6cfff:0xffdeba)
  sun.intensity=night?.53:1.75;sky.intensity=night?.37:.91
  scene.environmentIntensity=night?.23:.34
+ title.classList.toggle('day',!night)
+ $('#light').ariaLabel=night?'Switch to day':'Switch to night'
+ $('#light').title=$('#light').ariaLabel
  $('#light').textContent=night?'☾':'☀'
 }
 const blocks=[],bridges=[],box=new T.BoxGeometry()
@@ -67,42 +75,78 @@ function sound(){
  muted=false;ctx.resume();music.play().catch(()=>{});$('#audio').textContent='♫'
 }
 function silence(){muted=true;ctx?.suspend();music.pause();$('#audio').textContent='♫ ×'}
-function reset(){pos.set(0,300,23);yaw=pitch=bank=az=0;el=.16;zoom=9;vel.set(0,0,0)}
+function reset(){
+ pos.set(0,300,23);yaw=pitch=bank=az=0;el=.16;zoom=9;vel.set(0,0,0)
+ $('#alt').textContent=300;$('#speed').textContent=0
+}
+function closeSettings(){
+ if(!$('#settings').hidden)$('#graphics').click()
+}
+launch.onclick=()=>{
+ if(title.hidden||dialog.open)return
+ closeSettings()
+ title.hidden=true
+ document.body.classList.remove('standby')
+ keys.clear();reset()
+ cam.fov=56;cam.updateProjectionMatrix()
+ if(!ctx||!muted)sound()
+}
+$('#hangar').onclick=()=>{
+ dialog.close();closeSettings()
+ ctx?.suspend();music.pause()
+ keys.clear();drag=null;reset()
+ title.hidden=false
+ document.body.classList.add('standby')
+ launch.focus({preventScroll:true})
+}
 function pause(){
  keys.clear();drag=null
- if(dialog.open){dialog.close();if(!muted)sound()}
- else{dialog.showModal();ctx?.suspend();music.pause()}
+ closeSettings()
+ if(dialog.open){dialog.close();if(title.hidden&&!muted)sound()}
+ else{
+  $('#resume').textContent=title.hidden?'Resume':'Back'
+  $('#hangar').hidden=!title.hidden
+  dialog.showModal();ctx?.suspend();music.pause()
+ }
 }
-$('#hint').textContent=tr('WASD 비행　 E/Q 고도　 Shift 부스트　 우클릭 회전','WASD Fly　 E/Q Altitude　 Shift Boost　 Right drag Orbit')
-$('#keys').textContent=tr('W / S　전진 · 후진　　A / D　좌우 회전\nE / Q　상승 · 하강　　Shift　부스트\nSpace　제동　　T　낮과 밤 전환\n우클릭 드래그　시점 회전　　휠　줌\nC　카메라 복귀　　R　출발점 복귀\nM　소리 전환　　Esc 두 번　소개 페이지로\n\n터치 화면에서는 +와 −로 고도를 조절하고 화면을 드래그해 시점을 돌리세요.','W / S　Forward · Reverse　 A / D　Turn\nE / Q　Up · Down　 Shift　Boost\nSpace　Brake　 T　Day / Night\nRight drag　Orbit　 Wheel　Zoom\nC　Center view　 R　Reset　 M　Sound\nEsc twice　Exit to home\n\nOn touch screens use + and − for altitude and drag to orbit.')
-$('#resume').textContent=tr('비행 계속','Resume');$('#leave').textContent=tr('종료','Exit')
-$('#help').onclick=$('#resume').onclick=pause
+$('#hint').textContent='WASD Fly    E/Q Altitude    Shift Boost    Right-drag Orbit'
+$('#keys').textContent='W / S   Forward · Reverse      A / D   Turn\nE / Q   Up · Down    Shift   Boost\nSpace   Brake    T   Day / Night\nRight drag   Orbit    Wheel   Zoom\nC   Center view    R   Reset    M   Sound\nEsc / F1   Flight menu     Esc twice   Exit to home\n\nOn touch screens use + and − for altitude and drag to orbit.'
+$('#leave').textContent='Exit'
+$('#manual').onclick=$('#help').onclick=$('#resume').onclick=pause
 $('#light').onclick=()=>{night=!night;lighting()}
 $('#reset').onclick=reset
 $('#audio').onclick=()=>muted?sound():silence()
-let started=false
-function unlock(){if(!started){started=true;if(!ctx)sound()}}
 addEventListener('keydown',e=>{
  const k=e.key.toLowerCase()
- if(e.target.closest?.('#settings, #graphics')&&[' ','enter'].includes(k))return
- if(k==='escape'&&!$('#settings').hidden){e.preventDefault();$('#graphics').click();return}
+ if(!$('#load').hidden)return
+ if(k==='escape'&&!$('#settings').hidden){e.preventDefault();closeSettings();$('#graphics').focus();return}
+ const nativeSpace=!title.hidden||dialog.open||e.target.closest?.('#settings,#graphics')
+ if(e.target.closest?.('button,a,input')&&(k==='enter'||(k===' '&&nativeSpace))){
+  if(e.repeat)e.preventDefault()
+  return
+ }
  if(['f1','escape',' ','alt'].includes(k))e.preventDefault()
  if(e.repeat)return
- if(k==='escape'&&dialog.open){location.href='../';return}
+ if(k==='escape'&&dialog.open&&title.hidden){location.href='../';return}
  if(k==='escape'||k==='f1'){pause();return}
  if(dialog.open)return
+ if(!title.hidden){
+  if(k==='enter'&&$('#settings').hidden)launch.click()
+  if(k==='t')$('#light').click()
+  return
+ }
  if(k==='m'){$('#audio').click();return}
- unlock();keys.add(k)
+ keys.add(k)
  if(k==='r')reset()
  if(k==='t')$('#light').click()
  if(k==='c'){az=0;el=.16;zoom=9}
 })
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()))
 addEventListener('blur',()=>{keys.clear();drag=null})
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!dialog.open)pause()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&title.hidden&&!dialog.open)pause()})
 document.oncontextmenu=e=>e.preventDefault()
 for(let b of document.querySelectorAll('[data-k]')){
- b.onpointerdown=e=>{unlock();b.setPointerCapture(e.pointerId);keys.add(b.dataset.k);b.classList.add('on')}
+ b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.k);b.classList.add('on')}
  b.onlostpointercapture=()=>{keys.delete(b.dataset.k);b.classList.remove('on')}
 }
 function inside(p,pad){
@@ -116,9 +160,7 @@ function inside(p,pad){
  if(p.y<tower.top+tower.mast+pad&&dx<pad+1&&dz<pad+1)return true
  return tower.roof.some(r=>p.y<r.y+r.h*.5+pad&&dx<r.w*.5+pad&&dz<r.d*.5+pad)
 }
-function frame(dt){
- if(dialog.open)return
- time+=dt
+function fly(dt){
  const key=k=>+keys.has(k),turn=key('a')-key('d'),lift=key('e')-key('q'),brake=key(' '),boost=key('shift')&&!key('s')&&!brake
  let drive=boost?72:key('w')*32-key('s')*16
  if(!key('alt'))yaw+=turn*dt*1.34
@@ -140,6 +182,11 @@ function frame(dt){
  }
  const s=round(vel.length()*3.6)
  $('#speed').textContent=s;$('#alt').textContent=round(pos.y)
+ follow(dt,boost)
+}
+function frame(dt){
+ time+=dt
+ fly(dt)
  for(let [i,c] of cars.entries()){
  const center=c.cross?pos.x:pos.z
  c.t+=dt*c.v
@@ -148,13 +195,17 @@ function frame(dt){
  m.position.set(c.cross?c.t:c.lane,c.y+sin(time+i)*.22,c.cross?c.lane:c.t)
  const distance=pos.distanceTo(m.position)
  m.visible=distance<440
- if(distance<27&&!c.near&&!muted&&time-lastFx>2){
+ if(title.hidden&&distance<27&&!c.near&&!muted&&time-lastFx>2){
  let src=c.police?['patrol-wail','patrol-hi-lo','patrol-yelp'][floor(rand()*3)]:rand()<.26?'horn-'+floor(rand()*3):'traffic-'+i%2
  let audio=new Audio(src+'.ogg');audio.volume=.27;audio.play().catch(()=>{});lastFx=time
  }
  c.near=distance<27
  }
  lights.forEach((m,i)=>m.visible=(floor(time*7)+i)%2===0)
+ scene.fog.density=.0033-.0024*T.MathUtils.smoothstep(cam.position.y,80,880)
+ engine.draw(dt,night,cab)
+}
+function follow(dt,boost){
  const angle=clamp(el-pitch,-1.5,1.5)
  delta.set(sin(yaw+az)*cos(angle),sin(angle),cos(yaw+az)*cos(angle))
  cam.position.copy(pos)
@@ -164,24 +215,24 @@ function frame(dt){
  }
  cam.lookAt(pos.x,pos.y+.64,pos.z)
  cam.fov=damp(cam.fov,boost?69:56,4,dt);cam.updateProjectionMatrix()
- scene.fog.density=.0033-.0024*T.MathUtils.smoothstep(cam.position.y,80,880)
- engine.draw(dt,night,cab)
 }
 async function init(){
- engine=await graphics(scene,cam,tr)
+ engine=await graphics(scene,cam)
  renderer=engine.renderer
  const canvas=renderer.domElement
- canvas.onpointerdown=e=>{unlock();if(e.button===2||e.pointerType==='touch'){drag=e;canvas.setPointerCapture(e.pointerId)}}
+ canvas.onpointerdown=e=>{if(!title.hidden)return;if(e.button===2||e.pointerType==='touch'){drag=e;canvas.setPointerCapture(e.pointerId)}}
  canvas.onpointermove=e=>{if(drag&&drag.pointerId===e.pointerId){az-=(e.clientX-drag.clientX)*.007;el=clamp(el+(e.clientY-drag.clientY)*.006,-1.4,1.4);drag=e}}
  canvas.onlostpointercapture=()=>drag=null
- canvas.onwheel=e=>{zoom=clamp(zoom*Math.exp(e.deltaY*.001),4.5,105)}
+ canvas.onwheel=e=>{if(title.hidden)zoom=clamp(zoom*Math.exp(e.deltaY*.001),4.5,105)}
  lighting();reset();silence()
- $('#progress').textContent=tr('택시와 도시를 불러오는 중…','Loading the fleet…')
+ $('#progress').textContent='Loading the fleet…'
  const [city]=await Promise.all([createCity(scene,cam,blocks,bridges,rand,engine.backend,engine.quality.current),fleet()])
  engine.attach(city,cab,blocks)
  for(const actor of [cab,sun,sky,rim,...cars.map(c=>c.model)])actor.traverse(node=>node.layers.enable(1))
  frame(.01)
  $('#load').hidden=true
- renderer.setAnimationLoop(now=>{engine.tick(now,dialog.open,frame)})
+ launch.disabled=false
+ launch.focus({preventScroll:true,focusVisible:false})
+ renderer.setAnimationLoop(now=>{engine.tick(now,dialog.open||!title.hidden,frame)})
 }
-init().catch(e=>{console.error(e);$('#progress').textContent=tr('로딩 실패 · WebGL 2 및 네트워크를 확인해 주세요.','Load failed. Check WebGL 2 and your connection.')})
+init().catch(e=>{console.error(e);$('#progress').textContent='Load failed. Check WebGL 2 and your connection.'})

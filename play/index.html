@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <link rel="icon" href="data:,"><title>B90 | The Fifth Element City</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#090b10;color:white;font:14px Arial,sans-serif;overflow:hidden}canvas,#load{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:1px solid #fff4;background:#0b101bd4;padding:10px 14px;border-radius:5px}button:hover,a:hover,.on{background:#ffcb35;color:black}nav,footer{position:fixed;left:3vw;right:3vw;display:flex;align-items:center;gap:8px;text-shadow:0 2px 6px black}nav{top:3vh}footer{bottom:4vh;pointer-events:none}strong{margin-right:auto;letter-spacing:2px}b,small{color:#ffcb35;font-weight:bold}small{letter-spacing:2px}output{font:bold 26px monospace}footer div{padding:8px 16px;border-left:3px solid #ffcb35;background:linear-gradient(90deg,#070a10d9,#070a1040)}#hint{margin:auto;background:#090c11bb;padding:10px;border-radius:4px}
-#load{display:grid;place-content:center;text-align:center;z-index:3;background:linear-gradient(#0508119c,#050811ef),url(../media/03.png) center/cover}#load div{font:bold 18px monospace;margin:20px}dialog{background:#0a0f17f5;color:white;border:1px solid #ffffff42;padding:30px;width:min(460px,94vw);border-radius:10px;line-height:1.7}dialog::backdrop{background:#0008}h2{margin:0}#keys{white-space:pre-line}#touch{display:none}#touch div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#touch button{padding:12px;font-weight:bold}
+#load{display:grid;place-content:center;text-align:center;z-index:3;background:linear-gradient(#0508119c,#050811ef),url(../media/02.png) center/cover}#load div{font:bold 18px monospace;margin:20px}dialog{background:#0a0f17f5;color:white;border:1px solid #ffffff42;padding:30px;width:min(460px,94vw);border-radius:10px;line-height:1.7}dialog::backdrop{background:#0008}h2{margin:0}#keys{white-space:pre-line}#touch{display:none}#touch div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#touch button{padding:12px;font-weight:bold}
 @media(pointer:coarse),(max-width:700px){#touch{display:flex;position:fixed;bottom:3vh;left:3vw;right:3vw;justify-content:space-between}#hint,strong{display:none}nav>a{margin-right:auto}nav button,nav a{padding:8px}footer{bottom:auto;top:calc(3vh + 44px);gap:0}footer div{padding:4px}output{font-size:16px}small{font-size:10px}}
 #graphics{font:600 12px monospace;color:#ffcb35;padding:11px}
 #graphics:hover,#graphics[aria-expanded=true],#tiers button[aria-pressed=true]{color:#111;background:#ffcb35}
@@ -17,9 +17,29 @@ input{accent-color:#ffcb35;vertical-align:middle}
 pre{margin:12px 0 0;line-height:1.65;font:12px/1.65 monospace;color:#becada;white-space:pre-wrap}
 @media(max-width:520px){nav{gap:4px}nav button,nav a,#graphics{font-size:11px;padding:8px 6px}#settings{top:calc(3vh + 38px)}}
 [hidden]{display:none!important}
+dialog{touch-action:pan-y;max-height:94dvh;overflow:auto}dialog *{touch-action:pan-y}
+dialog .actions{display:flex;flex-wrap:wrap;gap:8px}
+dialog button,dialog a{padding:9px 12px}
+@media(max-height:500px){dialog{padding:12px 20px;line-height:1.4}#keys{margin:6px 0}}
 </style>
+<link rel="stylesheet" href="./title.css?v=444836711262">
+<body class="standby">
+<main id="titleScreen" aria-labelledby="gameName">
+  <div class="titleArt" aria-hidden="true">
+    <img src="../media/02.png" width="1920" height="1080" fetchpriority="high" alt="">
+    <img src="../media/04.png" width="1920" height="1080" fetchpriority="low" alt="">
+  </div>
+  <div class="titleContent">
+    <div class="location"><svg viewBox="0 0 66 22" aria-hidden="true"><path fill="currentColor" d="M0 2h19l2 4H4zm6 6h16l2 4H10zm6 6h13l2 4H16zM66 2H47l-2 4h17zm-6 6H44l-2 4h14zm-6 6H41l-2 4h11zM22 2h22l-9 18h-4z"/></svg>NEW YORK CITY <i></i> 23RD CENTURY</div>
+    <h1 id="gameName">THE FIFTH<br>ELEMENT<br><span>CITY</span><i aria-hidden="true"></i></h1>
+    <div class="titleActions">
+      <button id="launch" disabled><span></span><kbd>ENTER</kbd><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M0 9h25M17 1l8 8-8 8"/></svg></button>
+      <button id="manual"><svg viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="3"/><path d="M5 6h2m2 0h2m2 0h2m2 0h3M5 9h2m2 0h2m2 0h2m2 0h3M8 12h10"/></svg><span></span></button>
+    </div>
+  </div>
+</main>
 <div id="load"><small>NEW YORK CITY &nbsp; / &nbsp; B90</small><div id="progress">LOADING…</div><a href="../">← The Fifth Element City</a></div>
-<nav><a href="../">← CITY</a><strong><b>▦ B90</b> &nbsp; NYC &nbsp; / &nbsp; 27</strong><button id="graphics" aria-controls="settings" aria-expanded="false">AUTO</button><button id="light">☀</button><button id="reset">↺</button><button id="audio">♫</button><button id="help">F1 · HELP</button></nav>
+<nav><a href="../">← CITY</a><strong><b>▦ B90</b> &nbsp; NYC &nbsp; / &nbsp; 27</strong><button id="graphics" aria-controls="settings" aria-expanded="false">AUTO</button><button id="light">☀</button><button id="reset" aria-label="Reset flight">↺</button><button id="audio" aria-label="Toggle sound">♫</button><button id="help">F1 · HELP</button></nav>
 <fieldset id="settings" hidden>
 <legend></legend><div id="tiers"></div>
 <label><input id="motion" type="checkbox"> <span id="motionLabel"></span></label>
@@ -27,5 +47,5 @@ pre{margin:12px 0 0;line-height:1.65;font:12px/1.65 monospace;color:#becada;whit
 <pre id="telemetry"></pre></fieldset>
 <footer><div><output id="speed">0</output> <small>KM/H</small></div><span id="hint"></span><div><output id="alt">300</output> <small>M ALT</small></div></footer>
 <div id="touch"><div><button data-k="a">↶</button><button data-k="w">▲</button><button data-k="d">↷</button><button data-k="s" style="grid-column:2">▼</button></div><div><button data-k="q">−</button><button data-k="e">＋</button><button data-k="shift">BOOST</button><button data-k=" " style="grid-column:2/4">BRAKE</button></div></div>
-<dialog><small>27 &nbsp; / &nbsp; WEB EDITION</small><h2>B90 · Flight Manual</h2><p id="keys"></p><button id="resume" class="on"></button> <a id="leave" href="../"></a></dialog>
-<script type="module" src="./flight.js?v=75566351964d"></script></html>
+<dialog><small>27 &nbsp; / &nbsp; WEB EDITION</small><h2>B90 · Flight Manual</h2><p id="keys"></p><div class="actions"><button id="resume" class="on" autofocus></button><button id="hangar"></button><a id="leave" href="../"></a></div></dialog>
+<script type="module" src="./flight.js?v=d70223499689"></script></body></html>

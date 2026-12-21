@@ -1,6 +1,6 @@
 # TheFifthElementCity
 
-[**▶ Play 하기 · Play in your browser**](https://t9t9.github.io/TheFifthElementCity/play/) · [웹 소스와 빌드 방법 · Web source and build instructions](web/)
+[**▶ 브라우저에서 바로 플레이 · Play in your browser**](https://t9t9.github.io/TheFifthElementCity/play/) · [웹 소스와 빌드 방법 · Web source and build instructions](web/)
 
 [▶ 트레일러와 갤러리 · Watch the trailer and browse screenshots](https://t9t9.github.io/TheFifthElementCity/)
 
@@ -18,13 +18,15 @@
 
 [20초 FHD 비행 영상 · 20-second FHD flight](media/web/flight.mp4) · [웹 스크린샷 12장 · Web screenshots](#web-gallery)
 
-상공 300m에서 노란 B90으로 출발하세요. 창가에 비친 택시를 보려면 우클릭으로 시점을 돌리고, E와 Shift를 함께 눌러 지붕 위까지 올라가세요. T로 낮과 밤을 바꿀 수 있습니다. 상단 **AUTO** 메뉴에서 품질을 고정하거나 자동으로 되돌릴 수 있습니다.
+영문 메인 화면에서 **Start flight**를 누르거나 **Enter**를 누르면 상공 300m에서 노란 B90으로 출발합니다. **Esc → Main menu**를 선택하면 대기 화면으로 돌아갑니다. 창가에 비친 택시를 보려면 우클릭으로 시점을 돌리고, E와 Shift를 함께 눌러 지붕 위까지 올라가세요. T로 낮과 밤을 바꿀 수 있습니다. 상단 **AUTO** 메뉴에서 품질을 고정하거나 자동으로 되돌릴 수 있습니다.
 
-Start 300 m above New York. Right-drag to catch the B90’s reflection in an office window, then hold E and Shift to climb above the rooftops. Press T to switch between day and night. Open **AUTO** to choose a graphics preset or return to adaptive quality.
+Select **Start flight** or press **Enter** to take off 300 m above New York. Press **Esc** and choose **Main menu** to return to the title screen. Right-drag to catch the B90’s reflection in an office window, then hold E and Shift to climb above the rooftops. Press T to switch between day and night. Open **AUTO** to choose a graphics preset or return to adaptive quality.
 
-WebGL 2로 화면을 그리며, 지원 기기에서는 WebGPU로 도시의 간접광을 계산합니다. 외벽은 비행 경로를 따라 구역별로 불러옵니다. 기기 성능에 따라 그림자, 반사, 안개와 블룸을 조절합니다.
+대기 화면은 Windows RTX 버전에서 촬영한 낮과 밤의 FHD 스크린샷을 사용합니다. 비행 중에는 WebGL 2로 화면을 그리며, 지원 기기에서는 WebGPU로 도시의 간접광을 계산합니다. 외벽은 비행 경로를 따라 구역별로 불러옵니다. 기기 성능에 따라 그림자, 반사, 안개와 블룸을 조절합니다.
 
 WebGL 2 draws the scene. WebGPU computes indirect lighting when available, with a CPU fallback. Facade details stream in as you fly. The renderer adjusts shadows, reflections, fog and bloom to suit your device.
+
+The title screen uses full HD stills from the Windows RTX edition. Choose day or night before takeoff. The web game and gallery use English throughout.
 
 ## 한국어
 

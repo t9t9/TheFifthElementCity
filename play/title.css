@@ -1,0 +1,78 @@
+@font-face{font-family:Anton;src:url(./anton.woff2) format("woff2");font-display:swap}
+#titleScreen{position:fixed;inset:0;display:flex;align-items:center;
+ overflow:hidden;isolation:isolate;background:#050910;
+ --gold:#ffca28;--type:min(10vw,14vh);--gutter:max(7vw,env(safe-area-inset-left))}
+/* Original FHD frames from the RTX build, B90-01 and City-01. */
+.titleArt{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.titleArt img{position:absolute;top:50%;left:69%;width:clamp(84vw,177.78vh,104vw);height:auto;
+ transform:translate(-46%,-50%);mask-image:linear-gradient(90deg,transparent,#000 22%);
+ transition:opacity .55s ease}
+.titleArt img+img{transform:translate(-50%,-50%);opacity:0}
+.day .titleArt img+img{opacity:1}
+.titleArt::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#050910 8%,#050910b3 29%,transparent 53%),
+ linear-gradient(0deg,#050910bf,transparent 24%,transparent 77%,#05091082)}
+@media(max-aspect-ratio:17/10){
+ .titleArt img{width:103vw;mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(0deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+ #titleScreen{--type:min(9vw,14vh)}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2) and (max-width:960px){
+ #launch kbd{display:none}
+ #launch{min-width:9em}
+ .titleActions{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){.titleArt img{transition:none}}
+.standby :is(footer,#touch,nav strong,#reset,#audio,#help,#telemetry){display:none!important}
+.standby nav{pointer-events:none;gap:10px;left:max(4vw,env(safe-area-inset-left));right:max(4vw,env(safe-area-inset-right));top:max(4vh,env(safe-area-inset-top))}
+.standby nav>*{pointer-events:auto}
+.standby nav a{margin-right:auto;font:bold 12px Arial;letter-spacing:2px;border:none;background:none;padding:12px 0;color:#fffc}
+.standby nav a:hover{color:#ffca28}
+.standby nav button{height:42px;min-width:42px;background:#090f19ad;border:1px solid #ffffff45;color:white;border-radius:4px}
+.standby #light{padding:0;font:23px/1 Arial}
+.standby nav button:hover{background:#ffca28;color:#111}
+.standby #settings{right:4vw;top:calc(max(4vh,env(safe-area-inset-top)) + 48px)}
+#settings{max-height:calc(94dvh - 55px);overflow:auto;touch-action:pan-y}
+#settings *{touch-action:pan-y}
+.titleContent{margin-left:var(--gutter)}
+.location{display:flex;align-items:center;gap:1em;font:bold clamp(10px,1.38vh,18px) Arial;letter-spacing:.2em;white-space:nowrap;color:#fffae7}
+.location i{height:1em;width:1px;background:#ffffff80;transform:skewX(-15deg)}
+.location svg{width:3.6em;color:var(--gold)}
+#gameName{width:max-content;font:normal var(--type)/1.04 Anton,Impact,sans-serif;letter-spacing:-.022em;
+ margin:.24em 0 .42em .09em;color:#fffdf7;transform:skewX(-8deg);text-shadow:0 .04em .16em #0004}
+#gameName span{color:var(--gold)}
+#gameName i{display:inline-block;vertical-align:middle;width:1.72em;height:.51em;margin:-.12em 0 0 .12em;
+ background:conic-gradient(var(--gold) 25%,transparent 0 50%,var(--gold) 0 75%,transparent 0) 0 0/.34em .34em;
+ mask-image:linear-gradient(90deg,black 25%,transparent)}
+.titleActions{display:flex;align-items:center;gap:clamp(16px,2vw,40px)}
+.titleActions button{display:flex;align-items:center;justify-content:center;gap:.6em;font-weight:700;border:none;border-radius:3px;transition:background .18s,color .18s}
+.titleActions svg{fill:none;stroke:currentColor;stroke-width:1.6;width:1.55em}
+#launch{background:var(--gold);color:#111318;font-size:clamp(17px,2.2vh,27px);padding:0 1.2em;height:3.1em;min-width:12.5em;box-shadow:0 4px 24px #0004}
+#launch svg{stroke-width:2.5;width:1.3em}
+#launch span{margin-right:auto}
+#launch kbd{font:bold .55em Arial;letter-spacing:.06em;border:1px solid #1118;border-radius:3px;padding:.24em .38em}
+#launch:hover{background:#ffe288}
+#manual{background:transparent;color:#fff;font-size:clamp(14px,1.75vh,22px);padding:12px 2px;text-shadow:0 2px 6px #000}
+#manual:hover{color:var(--gold)}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(pointer:coarse),(max-width:700px){
+ #launch kbd{display:none}#launch{min-width:9em}
+}
+@media(max-height:540px){
+ #titleScreen{--type:13vh}
+ .location{font-size:9px}.standby nav{top:max(2vh,env(safe-area-inset-top))}
+ .standby nav a{font-size:10px}
+ #launch{height:44px;font-size:16px}
+ #gameName{margin:.2em 0 .3em .09em}
+}
+@media(max-aspect-ratio:1/1){
+ #titleScreen{--type:min(15.5vw,9.4vh);align-items:start}
+ .titleArt img{left:50%;top:58%;width:min(175vw,113vh);min-width:110vw;mask-image:linear-gradient(0deg,transparent,#000 18%,#000 82%,transparent)}
+ .titleArt img+img{width:max(110vw,150vh)}
+ .titleArt::after{background:linear-gradient(#050910 0%,#050910b0 25%,transparent 48%,transparent 69%,#050910e0 93%)}
+ .titleContent{margin-top:max(12vh,65px)}
+ .titleActions{position:absolute;bottom:max(6vh,env(safe-area-inset-bottom));left:var(--gutter);right:var(--gutter);justify-content:center;gap:6vw}
+ #launch{flex:1;max-width:16em}
+ .location{font-size:clamp(8px,2.2vw,13px)}
+ .standby nav{top:max(2vh,env(safe-area-inset-top))}
+}
+@media(max-height:340px){.location{display:none}.standby nav a{visibility:hidden}}

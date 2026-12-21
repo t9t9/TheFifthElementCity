@@ -27,6 +27,23 @@ const start=Date.now()
 await page.goto('http://127.0.0.1:18766/play/'+(kind==='bench'?'after?bench':kind==='cpu'?'?gpu=off':''),{waitUntil:'domcontentloaded'})
 await page.locator('#load').waitFor({state:'hidden',timeout:30000})
 console.log(browser.version(),'load',Date.now()-start)
+await page.locator('#launch').waitFor()
+if(kind!=='bench'){
+ await page.locator('#launch').getByText('Start flight',{exact:true}).waitFor()
+ await page.locator('.titleArt img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+ if(!await page.evaluate(()=>document.documentElement.lang==='en'&&document.querySelectorAll('.titleArt img').length===2))throw Error('English RTX menu missing')
+ await page.screenshot({path:dir+'/menu.png'})
+ await page.click('#manual')
+ await page.locator('dialog').waitFor()
+ await page.keyboard.press('Escape')
+ await page.locator('dialog').waitFor({state:'hidden'})
+ if(await page.locator('footer').isVisible())throw Error('help started flight')
+ await page.locator('#launch').focus()
+}
+if(mobile)await page.tap('#launch')
+else await page.keyboard.press('Enter')
+await page.locator('#titleScreen').waitFor({state:'hidden'})
+
 const snap=async name=>{await page.waitForTimeout(650);await page.screenshot({path:dir+'/'+name+'.png'})}
 const info=async()=>page.evaluate(()=>{let c=document.querySelector('canvas'),gl=c.getContext('webgl2');return [c.width,c.height,gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),document.querySelector('#telemetry')?.textContent]})
 if(kind==='bench'){
@@ -78,6 +95,12 @@ if(kind==='bench'){
  await page.keyboard.up('e');await page.keyboard.up('Shift');await page.keyboard.up('w')
  if(Number(await page.locator('#alt').textContent())<=300)throw Error('ascent')
  }
+ await page.click('#help')
+ await page.click('#hangar')
+ await page.locator('#titleScreen').waitFor()
+ await page.click('#launch')
+ await page.locator('footer').waitFor()
+ if(await page.locator('#alt').textContent()!=='300')throw Error('launch altitude')
  console.log(await info())
 }
 if(errors.length)throw Error(errors.join('\n').slice(0,800))
